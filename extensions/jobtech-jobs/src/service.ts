@@ -1,4 +1,4 @@
-import { formatNotification } from "./formatter.js";
+﻿import { formatNotification } from "./formatter.js";
 import type { JobsPluginConfig } from "./config.js";
 import { markWatchChecked, rememberJobsForUser, runJobSearch } from "./actions.js";
 import type {
@@ -6,22 +6,9 @@ import type {
   OpenClawPluginService,
 } from "openclaw/plugin-sdk/jobtech-jobs";
 import { JobsStateStore } from "./store.js";
-import type { WatchConfig } from "./types.js";
+import { isWatchDue } from "./watch-schedule.js";
 
 const SERVICE_POLL_INTERVAL_MS = 60 * 60 * 1000;
-
-export function isWatchDue(
-  watch: Pick<WatchConfig, "enabled" | "hours" | "lastCheckedAtMs">,
-  nowMs: number,
-): boolean {
-  if (!watch.enabled) {
-    return false;
-  }
-  if (typeof watch.lastCheckedAtMs !== "number" || !Number.isFinite(watch.lastCheckedAtMs)) {
-    return true;
-  }
-  return nowMs - watch.lastCheckedAtMs >= watch.hours * 60 * 60 * 1000;
-}
 
 export function createJobsWatchService(
   api: OpenClawPluginApi,
@@ -95,7 +82,7 @@ export function createJobsWatchService(
         api.logger.warn(`jobtech-jobs initial watcher run failed: ${String(error)}`);
       });
 
-      // Poll hourly and honor each user's own watch.hours setting before querying JobTech.
+      // Poll hourly and honor each user watch.hours before querying JobTech.
       timer = setInterval(() => {
         void runOnce();
       }, SERVICE_POLL_INTERVAL_MS);

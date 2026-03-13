@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { isWatchDue } from "./service.js";
+﻿import { describe, expect, it } from "vitest";
+import { isWatchDue } from "./watch-schedule.js";
 import type { WatchConfig } from "./types.js";
 
 function createWatch(overrides: Partial<WatchConfig> = {}): WatchConfig {
