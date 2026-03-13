@@ -23,6 +23,7 @@ const bundledExtensionSubpathLoaders = [
   },
   { id: "googlechat", load: () => import("openclaw/plugin-sdk/googlechat") },
   { id: "irc", load: () => import("openclaw/plugin-sdk/irc") },
+  { id: "jobtech-jobs", load: () => import("openclaw/plugin-sdk/jobtech-jobs") },
   { id: "llm-task", load: () => import("openclaw/plugin-sdk/llm-task") },
   { id: "lobster", load: () => import("openclaw/plugin-sdk/lobster") },
   { id: "matrix", load: () => import("openclaw/plugin-sdk/matrix") },
@@ -127,3 +128,4 @@ describe("plugin-sdk subpath exports", () => {
     expect(typeof twitch.normalizeAccountId).toBe("function");
   });
 });
+

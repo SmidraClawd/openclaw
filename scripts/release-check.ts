@@ -63,6 +63,8 @@ const requiredPathGroups = [
   "dist/plugin-sdk/googlechat.d.ts",
   "dist/plugin-sdk/irc.js",
   "dist/plugin-sdk/irc.d.ts",
+  "dist/plugin-sdk/jobtech-jobs.js",
+  "dist/plugin-sdk/jobtech-jobs.d.ts",
   "dist/plugin-sdk/llm-task.js",
   "dist/plugin-sdk/llm-task.d.ts",
   "dist/plugin-sdk/lobster.js",
@@ -456,3 +458,4 @@ function main() {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   main();
 }
+
