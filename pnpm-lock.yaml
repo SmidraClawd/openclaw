@@ -356,6 +356,12 @@ importers:
         specifier: ^4.3.6
         version: 4.3.6
 
+  extensions/jobtech-jobs:
+    dependencies:
+      '@sinclair/typebox':
+        specifier: 0.34.48
+        version: 0.34.48
+
   extensions/line: {}
 
   extensions/llm-task:

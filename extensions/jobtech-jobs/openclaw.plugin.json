@@ -1,0 +1,34 @@
+{
+  "id": "jobtech-jobs",
+  "name": "JobTech Jobs",
+  "description": "Search Swedish jobs, save candidate matches, and send Telegram watch notifications.",
+  "skills": ["./skills"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "searchUrl": {
+        "type": "string",
+        "default": "https://jobsearch.api.jobtechdev.se/search"
+      },
+      "checkIntervalHours": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 24,
+        "default": 6
+      },
+      "defaultLimit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 5
+      },
+      "notificationLimit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 3
+      }
+    }
+  }
+}
